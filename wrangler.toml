@@ -1,0 +1,21 @@
+# Cloudflare Worker configuration for Rewuu Feedback Forms for Asana.
+# Free plan only: one Worker, one KV namespace, zero paid features, zero dependencies.
+
+name = "rewuu-asana-app"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Public HTTPS callback URL registered with the Asana OAuth app (not a secret).
+REDIRECT_URI = "https://rewuu-asana-app.madashti23.workers.dev/oauth/callback"
+
+# KV namespace that stores the Asana connection (access token, workspaces, projects).
+[[kv_namespaces]]
+binding = "ASANA_KV"
+id = "3a27d2e776914a669d45cab976310e62"
+
+# Secrets — set with `npx wrangler secret put <NAME>` and never commit them:
+#   ASANA_CLIENT_ID       OAuth client ID from the Asana app
+#   ASANA_CLIENT_SECRET   OAuth client secret from the Asana app
+#   REWUU_SYNC_SECRET     Shared secret for POST /webhooks/rewuu (Bearer or HMAC-SHA256)
